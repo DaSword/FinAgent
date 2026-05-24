@@ -1,0 +1,13 @@
+.env
+.venv/
+.langgraph_api/
+__pycache__/
+*.pyc
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+*.sqlite
+.DS_Store
+.qdrant/
+.qdrant-data/
+frontend/node_modules/

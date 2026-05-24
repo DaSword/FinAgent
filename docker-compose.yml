@@ -1,0 +1,27 @@
+# Run via:
+#   podman compose up -d
+# If you have a stale Docker Desktop ~/.docker/config.json (credsStore=desktop)
+# and podman compose can't pull, use:
+#   DOCKER_CONFIG=/tmp podman compose up -d
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.18.0
+    container_name: finagent-qdrant
+    ports:
+      - "6333:6333"  # REST
+      - "6334:6334"  # gRPC
+    volumes:
+      # Managed volume — survives container recreation, lives in the podman VM.
+      # No host bind-mount, so no need to configure podman machine mounts.
+      - qdrant-data:/qdrant/storage
+    environment:
+      QDRANT__LOG_LEVEL: INFO
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  qdrant-data:

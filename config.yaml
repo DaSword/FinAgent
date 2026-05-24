@@ -1,0 +1,42 @@
+# Default user constraints. Supervisor merges per-query overrides on top.
+user_constraints:
+  risk_tolerance: moderate        # conservative | moderate | aggressive
+  horizon_months: 12
+  max_position_pct: 5.0
+
+# Critic loop control
+critic:
+  max_extra_iterations: 2
+
+# Cache TTLs (seconds). Plan §6: minimum 6h, force_refresh bypasses.
+ttls:
+  market_data_quote: 21600        # 6h
+  market_data_history: 21600      # 6h
+  news: 21600                     # 6h
+  fundamentals: 86400             # 24h
+  earnings: 86400                 # 24h
+  macro: 21600                    # 6h
+  insider: 21600                  # 6h
+  competitors: 604800             # 7d
+
+# Buckets available to the supervisor fanout
+buckets:
+  - market_data
+  - fundamentals
+  - news_sentiment
+  - macro
+  - competitors
+  - insider
+
+# RAG (filings + transcripts). See rag_plan.md.
+rag:
+  collection: finagent_docs
+  embed_model: perplexity/pplx-embed-v1-0.6b
+  embed_dim: 1024
+  rerank_model: cohere/rerank-v3.5
+  chunk_tokens: 800
+  chunk_overlap: 100
+  top_k: 8
+  rerank_enabled: true
+  rerank_candidates: 24
+  edgar_refresh_seconds: 86400  # 24h diff against EDGAR submissions JSON
