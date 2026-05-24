@@ -128,25 +128,3 @@ pnpm dev                      # http://localhost:5173
 ```
 
 LangGraph Studio is available at the URL `langgraph dev` prints.
-
----
-
-## Relevant skills
-
-These Claude Code skills are useful when working on this repo:
-
-- **`frontend-design`** (`FrontendDesignSkill.md`) — guides the chat UI / decision card aesthetic; used whenever building or revising frontend surfaces. Pushes for a distinctive, intentional visual direction rather than generic AI-template UI.
-- **`claude-api`** — when touching LLM/embeddings/rerank calls or migrating between Claude/OpenRouter models, ensures prompt caching and SDK conventions are right.
-- **`review`** / **`security-review`** — run before merging changes that touch tool credentials, EDGAR fetch headers, or the browser-to-LangGraph CORS surface.
-- **`simplify`** — for trimming over-engineered agent or RAG code (sub-teams and critic loops attract incidental complexity).
-- **`init`** — to regenerate `CLAUDE.md` codebase docs as the agent roster evolves.
-- **`update-config`** — for managing per-project Claude Code permissions and hooks (e.g., allowlisting `uv`, `pnpm`, `docker compose`).
-
----
-
-## Pointers
-
-- `plan.md` — the source of truth for the agent topology, state schema, memory model, and implementation order.
-- `rag_plan.md` — Qdrant schema, hybrid retrieval, ingestion pipeline, phased build plan (R0–R7).
-- `FE_plan.md` — frontend flow, SDK wiring, screen inventory, and the decision-card layout.
-# FinAgent
